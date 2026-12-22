@@ -72,11 +72,11 @@ def display_mapa(df):
     df_agrupado = df_agrupado.sort_values(by='QT_VOTOS', ascending=False)
 
     # Construindo o mapa
-    fig = px.scatter_mapbox(df_agrupado, lat = 'y', lon='x',
+    fig = px.scatter_map(df_agrupado, lat = 'y', lon='x',
     hover_data=['NM_LOCAL_VOTACAO','BAIRRO'],
     zoom=9, color= 'QT_VOTOS',size='QT_VOTOS',
     color_continuous_scale='RdBu_r')
-    fig.update_layout(mapbox_style = 'open-street-map')
+    fig.update_layout(map_style = "open-street-map")
 
     return fig
 
