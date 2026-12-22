@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Resultado Eleições 2024 - Belém</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      // Roda o app Streamlit inteiramente no navegador (Pyodide/WebAssembly).
+      // Nenhum servidor Python é necessário: o Vercel só serve arquivos estáticos.
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+
+      mount(
+        {
+          requirements: ["plotly"],
+          entrypoint: "dashboard_eleicoes_2024.py",
+          files: {
+            "dashboard_eleicoes_2024.py": { url: "./dashboard_eleicoes_2024.py" },
+            "eleicoes_2024_belem_finalizado2.csv": {
+              url: "./eleicoes_2024_belem_finalizado2.csv",
+            },
+          },
+          streamlitConfig: {
+            "client.toolbarMode": "viewer",
+          },
+        },
+        document.getElementById("root"),
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+# O site no Vercel é estático (stlite roda o Python no navegador).
+# Sem estes arquivos, o Vercel não tenta montar uma função Python.
+requirements.txt
+.devcontainer
